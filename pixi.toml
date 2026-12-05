@@ -92,11 +92,16 @@ sys.argv = ['basedpyright', '--pythonpath', sys.executable]
 runpy.run_module('basedpyright', run_name='__main__')""" ] }
 pyrefly = "pyrefly check"
 ty = { cmd = [ "python", "-c", """
-{% if pixi.is_unix or pixi.environment.name != 'py315np25' %}
 import subprocess
 import sys
-
+{% if pixi.is_unix or pixi.environment.name != 'py315np25' %}
 sys.exit(subprocess.call(['ty', 'check', '--python', sys.executable]))
+{% else %}
+import os
+import sysconfig
+
+del os.environ['CONDA_PREFIX']
+sys.exit(subprocess.call(['ty', 'check', '--extra-search-path', sysconfig.get_path('platlib')]))
 {% endif %}""" ] }
 
 [feature.lint.dependencies]
