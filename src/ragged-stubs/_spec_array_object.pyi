@@ -690,7 +690,7 @@ class array(  # ruff: ignore[invalid-class-name]
     @overload
     def __eq__(self: array[_ShapeT], other: complex | np.number[Any], /) -> array[_ShapeT, Dtype[np.bool_]]: ...
     @overload
-    def __eq__(self, other: object, /) -> array[Any, Dtype[np.bool_]]: ...  # pyright: ignore[reportIncompatibleMethodOverride]  # ty: ignore[invalid-method-override]
+    def __eq__(self, other: object, /) -> array[Any, Dtype[np.bool_]]: ...  # pyright: ignore[reportIncompatibleMethodOverride]  # ty: ignore[incompatible-method-override]
 
     def __float__(self: array[tuple[()], _RealDType]) -> float: ...
 
@@ -779,7 +779,7 @@ class array(  # ruff: ignore[invalid-class-name]
     @overload
     def __ne__(self: array[_ShapeT], other: complex | np.number[Any], /) -> array[_ShapeT, Dtype[np.bool_]]: ...
     @overload
-    def __ne__(self, other: object, /) -> array[Any, Dtype[np.bool_]]: ...  # pyright: ignore[reportIncompatibleMethodOverride]  # ty: ignore[invalid-method-override]
+    def __ne__(self, other: object, /) -> array[Any, Dtype[np.bool_]]: ...  # pyright: ignore[reportIncompatibleMethodOverride]  # ty: ignore[incompatible-method-override]
 
     def __neg__(self: array[_ShapeT, _NumericDTypeT]) -> array[_ShapeT, _NumericDTypeT]: ...
 
