@@ -27,9 +27,9 @@ typing-extensions = ">=4.12.0"
 
 [dependencies]
 basedpyright = ">=1.39.10"
-pyrefly = ">=1.4.1"
+pyrefly = ">=1.5.2"
 ragged-stubs = { path = "." }
-ty = ">=0.0.103"
+ty = ">=1.1.0"
 
 [environments]
 # Each minor version of numpy and their minimum supported python version
@@ -105,8 +105,8 @@ sys.exit(subprocess.call(['ty', 'check', '--extra-search-path', sysconfig.get_pa
 {% endif %}""" ] }
 
 [feature.lint.dependencies]
-ruff = ">=0.17.5"
-tombi = ">=1.11.2"
+ruff = ">=0.17.6"
+tombi = ">=1.11.4"
 
 [feature.lint.tasks]
 ruff = "ruff check"
